@@ -24,9 +24,9 @@
 
 <rect x="258" y="370" width="730" height="300" rx="10" fill="#F8F9FA" stroke="#999999" stroke-width="1.8"/>
 
-<text x="623" y="450" text-anchor="middle" dominant-baseline="middle" font-family="Arial,Helvetica,sans-serif" font-size="32" fill="#1A1A1A" font-weight="bold">Registros identificados en 6 bases de</text>
+<text x="623" y="450" text-anchor="middle" dominant-baseline="middle" font-family="Arial,Helvetica,sans-serif" font-size="32" fill="#1A1A1A" font-weight="bold">Registros identificados</text>
 
-<text x="623" y="500" text-anchor="middle" dominant-baseline="middle" font-family="Arial,Helvetica,sans-serif" font-size="32" fill="#1A1A1A" font-weight="bold">datos académicas</text>
+<text x="623" y="500" text-anchor="middle" dominant-baseline="middle" font-family="Arial,Helvetica,sans-serif" font-size="32" fill="#1A1A1A" font-weight="bold">en seis fuentes</text>
 
 <text x="623" y="574" text-anchor="middle" dominant-baseline="middle" font-family="Arial,Helvetica,sans-serif" font-size="50" fill="#2A7F7F" font-weight="bold">n = 254</text>
 
@@ -40,9 +40,9 @@
 
 <rect x="258" y="754" width="730" height="300" rx="10" fill="#F8F9FA" stroke="#999999" stroke-width="1.8"/>
 
-<text x="623" y="834" text-anchor="middle" dominant-baseline="middle" font-family="Arial,Helvetica,sans-serif" font-size="32" fill="#1A1A1A" font-weight="bold">Registros cribados tras lectura</text>
+<text x="623" y="834" text-anchor="middle" dominant-baseline="middle" font-family="Arial,Helvetica,sans-serif" font-size="32" fill="#1A1A1A" font-weight="bold">Registros conservados tras el</text>
 
-<text x="623" y="884" text-anchor="middle" dominant-baseline="middle" font-family="Arial,Helvetica,sans-serif" font-size="32" fill="#1A1A1A" font-weight="bold">de título y resumen</text>
+<text x="623" y="884" text-anchor="middle" dominant-baseline="middle" font-family="Arial,Helvetica,sans-serif" font-size="32" fill="#1A1A1A" font-weight="bold">cribado de título y resumen</text>
 
 <text x="623" y="958" text-anchor="middle" dominant-baseline="middle" font-family="Arial,Helvetica,sans-serif" font-size="50" fill="#2A7F7F" font-weight="bold">n = 104</text>
 
@@ -64,18 +64,18 @@
 
 <rect x="258" y="1138" width="730" height="300" rx="10" fill="#F8F9FA" stroke="#999999" stroke-width="1.8"/>
 
-<text x="623" y="1218" text-anchor="middle" dominant-baseline="middle" font-family="Arial,Helvetica,sans-serif" font-size="32" fill="#1A1A1A" font-weight="bold">Artículos evaluados mediante</text>
+<text x="623" y="1218" text-anchor="middle" dominant-baseline="middle" font-family="Arial,Helvetica,sans-serif" font-size="32" fill="#1A1A1A" font-weight="bold">Registros con puntuación de 30 o</text>
 
-<text x="623" y="1268" text-anchor="middle" dominant-baseline="middle" font-family="Arial,Helvetica,sans-serif" font-size="32" fill="#1A1A1A" font-weight="bold">lectura de texto completo</text>
+<text x="623" y="1268" text-anchor="middle" dominant-baseline="middle" font-family="Arial,Helvetica,sans-serif" font-size="32" fill="#1A1A1A" font-weight="bold">más, evaluados según los criterios</text>
 
-<text x="623" y="1342" text-anchor="middle" dominant-baseline="middle" font-family="Arial,Helvetica,sans-serif" font-size="50" fill="#2A7F7F" font-weight="bold">n = 50</text>
+<text x="623" y="1342" text-anchor="middle" dominant-baseline="middle" font-family="Arial,Helvetica,sans-serif" font-size="50" fill="#2A7F7F" font-weight="bold">n = 10</text>
 
 <rect x="1030" y="1138" width="622" height="300" rx="10" fill="#FEF9E7" stroke="#CA8A04" stroke-width="1.8"/>
 
-<text x="1052" y="1176" text-anchor="start" dominant-baseline="middle" font-family="Arial,Helvetica,sans-serif" font-size="36" fill="#7D6608" font-weight="bold">Excluidos  (n = 54)</text>
+<text x="1052" y="1176" text-anchor="start" dominant-baseline="middle" font-family="Arial,Helvetica,sans-serif" font-size="36" fill="#7D6608" font-weight="bold">Excluidos  (n = 94)</text>
 
-<text x="1052" y="1218" text-anchor="start" dominant-baseline="middle" font-family="Arial,Helvetica,sans-serif" font-size="28" fill="#1A1A1A" font-weight="normal">Informes no recuperados</text>
-<text x="1052" y="1256" text-anchor="start" dominant-baseline="middle" font-family="Arial,Helvetica,sans-serif" font-size="28" fill="#1A1A1A" font-weight="normal">(sin acceso al texto completo)</text>
+<text x="1052" y="1218" text-anchor="start" dominant-baseline="middle" font-family="Arial,Helvetica,sans-serif" font-size="28" fill="#1A1A1A" font-weight="normal">Puntuación de relevancia</text>
+<text x="1052" y="1256" text-anchor="start" dominant-baseline="middle" font-family="Arial,Helvetica,sans-serif" font-size="28" fill="#1A1A1A" font-weight="normal">menor a 30 sobre 100</text>
 
 <line x1="994" y1="1288" x2="1024" y2="1288" stroke="#444444" stroke-width="2.8" marker-end="url(#ah)"/>
 
@@ -91,15 +91,15 @@
 
 <text x="623" y="1652" text-anchor="middle" dominant-baseline="middle" font-family="Arial,Helvetica,sans-serif" font-size="32" fill="#1A1A1A" font-weight="bold">crítica del estado del arte</text>
 
-<text x="623" y="1726" text-anchor="middle" dominant-baseline="middle" font-family="Arial,Helvetica,sans-serif" font-size="50" fill="#2A7F7F" font-weight="bold">n = 9</text>
+<text x="623" y="1726" text-anchor="middle" dominant-baseline="middle" font-family="Arial,Helvetica,sans-serif" font-size="50" fill="#2A7F7F" font-weight="bold">n = 7</text>
 
 <rect x="1030" y="1522" width="622" height="300" rx="10" fill="#FEF9E7" stroke="#CA8A04" stroke-width="1.8"/>
 
-<text x="1052" y="1560" text-anchor="start" dominant-baseline="middle" font-family="Arial,Helvetica,sans-serif" font-size="36" fill="#7D6608" font-weight="bold">Excluidos  (n = 41)</text>
+<text x="1052" y="1560" text-anchor="start" dominant-baseline="middle" font-family="Arial,Helvetica,sans-serif" font-size="36" fill="#7D6608" font-weight="bold">Excluidos  (n = 3)</text>
 
-<text x="1052" y="1602" text-anchor="start" dominant-baseline="middle" font-family="Arial,Helvetica,sans-serif" font-size="28" fill="#1A1A1A" font-weight="normal">Fuera del tema principal (n = 20)</text>
-<text x="1052" y="1640" text-anchor="start" dominant-baseline="middle" font-family="Arial,Helvetica,sans-serif" font-size="28" fill="#1A1A1A" font-weight="normal">Sin metodología replicable (n = 12)</text>
-<text x="1052" y="1678" text-anchor="start" dominant-baseline="middle" font-family="Arial,Helvetica,sans-serif" font-size="28" fill="#1A1A1A" font-weight="normal">Idioma no admitido (n = 9)</text>
+<text x="1052" y="1602" text-anchor="start" dominant-baseline="middle" font-family="Arial,Helvetica,sans-serif" font-size="28" fill="#1A1A1A" font-weight="normal">Fuera del período, CI2 (n = 1)</text>
+<text x="1052" y="1640" text-anchor="start" dominant-baseline="middle" font-family="Arial,Helvetica,sans-serif" font-size="28" fill="#1A1A1A" font-weight="normal">Sin texto completo público,</text>
+<text x="1052" y="1678" text-anchor="start" dominant-baseline="middle" font-family="Arial,Helvetica,sans-serif" font-size="28" fill="#1A1A1A" font-weight="normal">CE5 (n = 2)</text>
 
 <line x1="994" y1="1672" x2="1024" y2="1672" stroke="#444444" stroke-width="2.8" marker-end="url(#ah)"/>
 

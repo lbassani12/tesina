@@ -58,27 +58,27 @@ EXCL = {
         ]
     },
     2: {
-        'title': 'Excluidos  (n = 54)',
+        'title': 'Excluidos  (n = 94)',
         'lines': [
-            'Informes no recuperados',
-            '(sin acceso al texto completo)',
+            'Puntuación de relevancia',
+            'menor a 30 sobre 100',
         ]
     },
     3: {
-        'title': 'Excluidos  (n = 41)',
+        'title': 'Excluidos  (n = 3)',
         'lines': [
-            'Fuera del tema principal (n = 20)',
-            'Sin metodología replicable (n = 12)',
-            'Idioma no admitido (n = 9)',
+            'Fuera del período, CI2 (n = 1)',
+            'Sin texto completo público,',
+            'CE5 (n = 2)',
         ]
     },
 }
 
 MAIN_INFO = [
-    (['Registros identificados en 6 bases de', 'datos académicas'],                        'n = 254', TEAL),
-    (['Registros cribados tras lectura', 'de título y resumen'],                           'n = 104', TEAL),
-    (['Artículos evaluados mediante', 'lectura de texto completo'],                        'n = 50',  TEAL),
-    (['Estudios incluidos en la síntesis', 'crítica del estado del arte'],                 'n = 9',   TEAL),
+    (['Registros identificados', 'en seis fuentes'],                                       'n = 254', TEAL),
+    (['Registros conservados tras el', 'cribado de título y resumen'],                     'n = 104', TEAL),
+    (['Registros con puntuación de 30 o', 'más, evaluados según los criterios'],           'n = 10',  TEAL),
+    (['Estudios incluidos en la síntesis', 'crítica del estado del arte'],                 'n = 7',   TEAL),
 ]
 
 # ── Construcción SVG ─────────────────────────────────────

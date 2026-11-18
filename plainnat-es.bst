@@ -5,9 +5,13 @@
 %%   - rótulos en español: "En", "editores", "volumen ... de",
 %%     "número ... en", "pp."/"p.", "capítulo", "edición", "Informe técnico",
 %%     "Tesis doctoral" y "Tesis de maestría";
-%%   - meses en español y fecha con "de" ("enero de 1994").
+%%   - meses en español y fecha con "de" ("enero de 1994");
+%%   - nombres de pila abreviados a iniciales, para que todos los autores
+%%     tengan la misma forma ("A. Agresti");
+%%   - títulos de libros y tesis en minúscula inicial, como los de artículos
+%%     (las siglas y los nombres propios se protegen con llaves en el .bib).
 %% Las cadenas que llegan al .bbl usan acentos de LaTeX ({\'u}), no UTF-8.
-%% Modificado el 2026-11-16. Como pide la LPPL para un archivo modificado,
+%% Modificado el 2026-11-16 y el 2026-11-17. Como pide la LPPL para un archivo modificado,
 %% lleva otro nombre que el original. Encabezado de `plainnat.bst':
 %%
 %% A modification of `plain.bst' for use with natbib package 
@@ -230,7 +234,7 @@ FUNCTION {format.names}
   s num.names$ 'numnames :=
   numnames 'namesleft :=
     { namesleft #0 > }
-    { s nameptr "{ff~}{vv~}{ll}{, jj}" format.name$ 't :=
+    { s nameptr "{f.~}{vv~}{ll}{, jj}" format.name$ 't :=
       nameptr #1 >
         { namesleft #1 >
             { ", " * t * }
@@ -441,7 +445,7 @@ FUNCTION {format.date}
 }
 
 FUNCTION {format.btitle}
-{ title emphasize
+{ title "t" change.case$ emphasize
 }
 
 FUNCTION {tie.or.space.connect}

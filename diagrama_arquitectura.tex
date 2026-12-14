@@ -111,7 +111,7 @@
 
 % ---------- Banda inferior: repositorio común (borde grueso) ----------
 \node[repos, minimum width=21cm, minimum height=1.2cm] (repo) at (12.6,0.3)
-  {Repositorio común --- PostgreSQL / ORM de Odoo};
+  {Repositorio común};
 \foreach \f in {extr,enriq,comp,invoc,deco,verif,norm}{
   \draw[memoria] (\f.south) -- (\f.south |- repo.north);
 }
@@ -160,7 +160,8 @@
 % ================= TABLA DE PUERTOS =================
 \node[anchor=north west, font=\footnotesize] (tabla) at (11.4,-1.6) {%
   \begin{tabular}{@{}rll@{\hspace{14pt}}rll@{}}
-    \multicolumn{6}{@{}l}{\textbf{Referencia de puertos}\quad\footnotesize(\texttt{X[c]} denota un recordset de tipo \texttt{X} y cardinalidad $c$; el contenido reside en el repositorio común)} \\
+    \multicolumn{6}{@{}l}{\textbf{Referencia de puertos}\quad\footnotesize(\texttt{X[c]} denota un conjunto de referencias a registros de tipo \texttt{X}} \\
+    \multicolumn{6}{@{}l}{\footnotesize y cardinalidad $c$; el contenido reside en el repositorio común)} \\
     \multicolumn{6}{@{}l}{\footnotesize($N$: cantidad de noticias del corpus; $M$: cantidad de unidades de análisis, con $1 \le M \le N$; $M'$: análisis conformes, con $M' \le M$)} \\[3pt]
     1  & Extracción (ent.)      & flujo del portal       & 8  & Invocación (sal.)     & \texttt{RespuestaIAG[M]} \\
     2  & Extracción (sal.)      & \texttt{Noticia[N]}    & 9  & Decodificación (ent.) & \texttt{RespuestaIAG[M]} \\

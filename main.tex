@@ -1561,7 +1561,7 @@ comments  Determinístico: sin proveedor ni configuración técnica; sin
 \[
   V = \sqrt{\frac{\chi^2}{n \, (\min(r, c) - 1)}}.
 \]
-Vale 0 cuando la distribución es idéntica en todos los grupos y crece hasta 1 a medida que los grupos se concentran en valores distintos. Se la eligió porque sirve para tablas de más de dos grupos. Describe la tabla; no informa si la diferencia entre grupos es estadísticamente significativa.
+Vale 0 cuando la distribución es idéntica en todos los grupos y 1 cuando los grupos no comparten ningún valor, es decir, cuando cada valor aparece en un solo grupo. Se la eligió porque sirve para tablas de más de dos grupos. Describe la tabla; no informa si la diferencia entre grupos es estadísticamente significativa.
 
 Para las claves de sí o no, la proporción de respuestas afirmativas de un grupo, \(\hat{p} = k / n_g\), con \(k\) afirmativas sobre los \(n_g\) análisis del grupo, se acompaña de un intervalo que indica entre qué valores cabe ubicarla dada esa cantidad de análisis. Se usa el intervalo de Wilson \citep{wilson:1927} al noventa y cinco por ciento, con \(z = 1{,}96\):
 \[
@@ -1951,37 +1951,45 @@ El estudio recorrió los seis tubos y alcanzó el estado consolidado (Figura~\re
 \subsection{Resultado consolidado}
 \label{sec:ej-res-resultado}
 
-El resultado se lee en tres superficies: su formulario, que el estudio muestra en la solapa \textit{Resultado}; el tablero, que ofrece la tabla dinámica y el gráfico de la plataforma sobre la proyección del resultado; y la ficha del estudio. La primera parte del formulario documenta qué se consolidó. De los 450 análisis, 242 cumplen la condición de inclusión y 208 quedan excluidos por ella; ninguno, por la política sobre los observados. La proporción de análisis que el modelo generativo considera centrados en el objeto difiere entre los tipos de prensa: 92 de 206 en la nacional (45~\%), 75 de 128 en la de Rosario (59~\%) y 75 de 116 en la del interior (65~\%). Leída junto con las cifras de las secciones anteriores, la secuencia muestra tres delimitaciones sucesivas del mismo objeto, cada una más estricta que la anterior: 606 noticias por la regla de extracción, 450 por la similitud con la consulta y 242 por el juicio del modelo generativo sobre su contenido.
+El resultado se lee en tres superficies: su formulario, que el estudio muestra en la solapa \textit{Resultado}; el tablero, que ofrece la tabla dinámica y el gráfico de la plataforma sobre la proyección del resultado; y la ficha del estudio. La primera parte del formulario documenta qué se consolidó. De los 450 análisis, 242 cumplen la condición de inclusión y 208 quedan excluidos por ella; ninguno, por la política sobre los observados. Esos 242 son los \textit{análisis consolidados}. La proporción de análisis que el modelo generativo considera centrados en el objeto difiere entre los tipos de prensa: 92 de 206 en la nacional (45~\%), 75 de 128 en la de Rosario (59~\%) y 75 de 116 en la del interior (65~\%). Leída junto con las cifras de las secciones anteriores, la secuencia muestra tres delimitaciones sucesivas del mismo objeto, cada una más estricta que la anterior: 606 noticias por la regla de extracción, 450 por la similitud con la consulta y 242 por el juicio del modelo generativo sobre su contenido.
 
-Sobre los 242 análisis consolidados, el formulario presenta una tabla de contingencia por clave (Figura~\ref{fig:ej-resultado}), y el tablero permite recorrerlas (Figura~\ref{fig:ej-tablero}). La Tabla~\ref{tab:ej-cruces} resume las claves que distinguen a los tres tipos de prensa. La prensa nacional sitúa la noticia en Rosario en el 60,9~\% de los casos, contra el 41,3~\% de la rosarina y el 37,3~\% de la del interior, que la ubican con más frecuencia en la provincia en general. En el subtema, la prensa nacional y la rosarina tratan sobre todo hechos de violencia (47,8~\% y 48,0~\%), mientras la del interior trata operativos policiales (45,3~\%) y dedica a la política de seguridad provincial una proporción cercana al triple de la de las otras dos (12,0~\% contra 4,3~\% y 4,0~\%). El tono hacia la gestión provincial de seguridad no se aplica a más de la mitad de las noticias de cada grupo, porque no la mencionan; entre las restantes, son desfavorables 12 de la prensa nacional, 5 de la rosarina y ninguna de la del interior. En cuanto a los actores, el nombre más mencionado en la prensa nacional es el de Patricia Bullrich, ministra de Seguridad de la Nación, con 33 menciones; en la del interior, el de Maximiliano Pullaro, gobernador de la provincia, con 15; y en la rosarina ambos aparecen casi a la par, con 14 y 13. El módulo cuenta cada nombre tal como figura en el análisis y no unifica sus variantes. Leídas en conjunto, y con las reservas de la Sección~\ref{sec:ej-discusion}, las tablas describen tres coberturas de una misma cuestión: la prensa nacional la presenta como hechos de violencia situados en Rosario; la del interior, como operativos y gestión de la seguridad situados en la provincia; y la rosarina comparte el subtema con la primera y la localización con la segunda.
+Sobre los 242 análisis consolidados, el formulario presenta una tabla de contingencia por clave (Figura~\ref{fig:ej-resultado}), y el tablero permite recorrerlas (Figura~\ref{fig:ej-tablero}). La Tabla~\ref{tab:ej-cruces} resume las claves que distinguen a los tres tipos de prensa. La prensa nacional sitúa la noticia en Rosario en el 60,9~\% de los casos, contra el 41,3~\% de la rosarina y el 37,3~\% de la del interior, que la ubican con más frecuencia en la provincia en general. En el subtema, la prensa nacional y la rosarina tratan sobre todo hechos de violencia (47,8~\% y 48,0~\%), mientras la del interior trata operativos policiales (45,3~\%) y dedica a la política de seguridad provincial una proporción cercana al triple de la de las otras dos (12,0~\% contra 4,3~\% y 4,0~\%). La V de Cramér, de 0,22 para el ámbito geográfico y de 0,20 para el subtema (Subsección~\ref{sec:impl-mat-normalizacion}), ubica esas diferencias más cerca del 0 que del 1: los tres tipos de prensa se distinguen en estas claves, pero comparten la mayor parte de la distribución. El tono hacia la gestión provincial de seguridad no se aplica a más de la mitad de las noticias de cada grupo, porque no la mencionan; entre las restantes, son desfavorables 12 de la prensa nacional, 5 de la rosarina y ninguna de la del interior. En cuanto a los actores, el nombre más mencionado en la prensa nacional es el de Patricia Bullrich, ministra de Seguridad de la Nación, con 33 menciones; en la del interior, el de Maximiliano Pullaro, gobernador de la provincia, con 15; y en la rosarina ambos aparecen casi a la par, con 14 y 13. El módulo cuenta cada nombre tal como figura en el análisis y no unifica sus variantes. Leídas en conjunto, y con las reservas de la Sección~\ref{sec:ej-discusion}, las tablas describen tres coberturas de una misma cuestión: la prensa nacional la presenta como hechos de violencia situados en Rosario; la del interior, como operativos y gestión de la seguridad situados en la provincia; y la rosarina comparte el subtema con la primera y la localización con la segunda.
 
 \begin{table}[!htbp]
   \centering
   \footnotesize
-  \caption{Síntesis del resultado del caso por tipo de prensa. Los porcentajes se calculan sobre los análisis consolidados de cada grupo; la V de Cramér resume cuánto difiere la distribución de la clave entre los grupos.}
+  \caption{Síntesis del resultado del caso: cómo se distribuyen cuatro claves del \textit{template} según el tipo de prensa del portal que publicó la noticia. Los porcentajes se calculan sobre los análisis consolidados de cada tipo de prensa, que son los que entran en las tablas del resultado por cumplir la condición de inclusión y cuya cantidad figura en la segunda fila. Del ámbito geográfico y del subtema se muestran todos los valores, de modo que cada columna suma 100~\%; de las demás claves, sólo los indicados. La V de Cramér resume cuánto difieren entre sí las tres columnas de un bloque: vale 0 si son iguales y 1 si no comparten ningún valor, es decir, si cada valor aparece en un solo tipo de prensa (Subsección~\ref{sec:impl-mat-normalizacion}).}
   \label{tab:ej-cruces}
   \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X r r r@{}}
     \toprule
-                                                                & \textbf{Nacional} & \textbf{Rosario} & \textbf{Interior} \\
+                                                                        & \textbf{Nacional} & \textbf{Rosario} & \textbf{Interior} \\
     \midrule
-    Análisis con veredicto                                      & 206               & 128              & 116               \\
-    Análisis consolidados (\texttt{es\_sobre\_narco} verdadero) & 92                & 75               & 75                \\
+    \multicolumn{4}{@{}l}{\textit{Cantidad de análisis}}                                                                           \\
+    \quad Con veredicto                                                 & 206               & 128              & 116               \\
+    \quad Consolidados                                                  & 92                & 75               & 75                \\
     \addlinespace
-    Ámbito: Rosario                                             & 60,9~\%           & 41,3~\%          & 37,3~\%           \\
-    Ámbito: la provincia en general                             & 30,4~\%           & 45,3~\%          & 48,0~\%           \\
-    Ámbito: otra localidad santafesina                          & 3,3~\%            & 13,3~\%          & 14,7~\%           \\
-    \multicolumn{4}{@{}l}{\textit{V de Cramér del ámbito geográfico: 0,22}}                                                \\
+    \multicolumn{4}{@{}l}{\textit{Ámbito geográfico en que se sitúa la noticia (V de Cramér: 0,22)}}                               \\
+    \quad Rosario                                                       & 60,9~\%           & 41,3~\%          & 37,3~\%           \\
+    \quad La provincia en general                                       & 30,4~\%           & 45,3~\%          & 48,0~\%           \\
+    \quad Otra localidad santafesina                                    & 3,3~\%            & 13,3~\%          & 14,7~\%           \\
+    \quad El país                                                       & 5,4~\%            & 0,0~\%           & 0,0~\%            \\
     \addlinespace
-    Subtema: hecho violento                                     & 47,8~\%           & 48,0~\%          & 26,7~\%           \\
-    Subtema: operativo policial                                 & 27,2~\%           & 29,3~\%          & 45,3~\%           \\
-    Subtema: proceso judicial                                   & 12,0~\%           & 16,0~\%          & 12,0~\%           \\
-    Subtema: política de seguridad provincial                   & 4,3~\%            & 4,0~\%           & 12,0~\%           \\
-    \multicolumn{4}{@{}l}{\textit{V de Cramér del subtema: 0,20}}                                                          \\
+    \multicolumn{4}{@{}l}{\textit{Subtema de la noticia (V de Cramér: 0,20)}}                                                      \\
+    \quad Hecho violento                                                & 47,8~\%           & 48,0~\%          & 26,7~\%           \\
+    \quad Operativo policial                                            & 27,2~\%           & 29,3~\%          & 45,3~\%           \\
+    \quad Proceso judicial                                              & 12,0~\%           & 16,0~\%          & 12,0~\%           \\
+    \quad Política de seguridad provincial                              & 4,3~\%            & 4,0~\%           & 12,0~\%           \\
+    \quad Cárceles, seguridad nacional, economía narco y otros          & 8,7~\%            & 2,7~\%           & 4,0~\%            \\
     \addlinespace
-    Define el problema                                          & 57,6~\%           & 61,3~\%          & 46,7~\%           \\
-    Tono hacia la gestión provincial: no aplica                 & 55,4~\%           & 57,3~\%          & 57,3~\%           \\
-    Tono hacia la gestión provincial: desfavorable              & 12                & 5                & 0                 \\
-    Menciones del actor más nombrado                            & 33                & 14               & 15                \\
+    \multicolumn{4}{@{}l}{\textit{Encuadre}}                                                                                       \\
+    \quad La noticia define un problema                                 & 57,6~\%           & 61,3~\%          & 46,7~\%           \\
+    \addlinespace
+    \multicolumn{4}{@{}l}{\textit{Tono hacia la gestión provincial de seguridad}}                                                  \\
+    \quad La noticia no menciona esa gestión                            & 55,4~\%           & 57,3~\%          & 57,3~\%           \\
+    \quad Desfavorable                                                  & 13,0~\% (12)      & 6,7~\% (5)       & 0,0~\% (0)        \\
+    \addlinespace
+    \multicolumn{4}{@{}l}{\textit{Actores}}                                                                                        \\
+    \quad El más nombrado, con su cantidad de menciones                 & Bullrich (33)     & Bullrich (14)    & Pullaro (15)      \\
     \bottomrule
   \end{tabularx}
 \end{table}

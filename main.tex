@@ -2062,15 +2062,42 @@ Son cinco pasos ---del resultado al veredicto, de éste al análisis, a la respu
 
 A la pregunta que la orientó (Sección~\ref{sec:intro-problema}), la tesina responde que el análisis de noticias de portales digitales mediante inteligencia artificial generativa puede automatizarse sobre una infraestructura institucional existente sin resignar la trazabilidad, el control editorial ni la reproducibilidad, si se lo organiza como un pipeline de Tubos y Filtros cuyas etapas dejan sus registros, con claves de procedencia, en un repositorio común; en el que las decisiones del experto entran como datos, por los sintonizadores; y en el que cada análisis llega al resultado con un veredicto que lo califica sin suprimirlo. Esa respuesta descansa en un diseño cuyos invariantes se verificaron analíticamente, en un módulo que lo realiza y que cubren veintisiete pruebas automatizadas, y en una corrida real que recorrió el ciclo de punta a punta. Su alcance es el que fijó el objetivo: la tesina establece la factibilidad técnica y procedimental del framework, y no la calidad analítica de las codificaciones de un modelo generativo determinado.
 
-El objetivo general comprometía el diseño y la implementación de un framework basado en el estilo de Tubos y Filtros que automatizara el análisis de noticias de portales digitales mediante inteligencia artificial generativa, con trazabilidad del flujo de datos, control editorial del experto del dominio y reproducibilidad del proceso analítico (Sección~\ref{sec:intro-objetivos}). Los cuatro objetivos específicos lo descomponen, y cada uno se cumplió en un capítulo.
+El objetivo general comprometía el diseño y la implementación de un framework basado en el estilo de Tubos y Filtros que automatizara el análisis de noticias de portales digitales mediante inteligencia artificial generativa, con trazabilidad del flujo de datos, control editorial del experto del dominio y reproducibilidad del proceso analítico (Sección~\ref{sec:intro-objetivos}). Los cuatro objetivos específicos lo descomponen, y cada uno se cumplió en un capítulo; la Tabla~\ref{tab:conc-objetivos} resume qué se obtuvo en cada caso y qué resultado lo respalda.
 
-La arquitectura (OE3, Capítulo~\ref{cap:arquitectura}) caracteriza el framework como un pipeline de siete filtros conectados por tubos tipados que transportan referencias a un repositorio común. Sobre esa estructura se definieron los sintonizadores, por los que las decisiones del experto entran al sistema sin alterar el flujo de datos; dos compuertas, una que descarta lo que no cumple el esquema y otra que juzga y señala sin suprimir; y los tipos de datos del pipeline, cuyas claves de procedencia forman el grafo que permite reconstruir un resultado hasta sus noticias (Apéndice~\ref{anexo:tipos}). Los cuatro invariantes esenciales del estilo se verificaron sobre ese diseño (Subsección~\ref{sec:arq-car-verificacion}).
+\begin{table}[!htbp]
+  \centering
+  \caption{Cumplimiento de los objetivos específicos: capítulo en que se aborda cada uno, qué se obtuvo y resultado que lo respalda.}
+  \label{tab:conc-objetivos}
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}p{2.1cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{Objetivo} & \textbf{Capítulo} & \textbf{Qué se obtuvo} & \textbf{Resultado} \\
+    \midrule
+    \textbf{OE3.} Caracterizar el pipeline bajo el estilo de Tubos y Filtros
+      & \ref{cap:arquitectura}. Arquitectura
+      & Un pipeline de siete filtros conectados por tubos tipados que transportan referencias a un repositorio común; sintonizadores, por los que las decisiones del experto entran al sistema sin alterar el flujo de datos; dos compuertas, una que descarta lo que no cumple el esquema y otra que juzga y señala sin suprimir; y tipos de datos cuyas claves de procedencia forman el grafo que permite reconstruir un resultado hasta sus noticias (Apéndice~\ref{anexo:tipos}).
+      & Los cuatro invariantes esenciales del estilo, verificados sobre el diseño (Subsección~\ref{sec:arq-car-verificacion}). \\
+    \addlinespace
+    \textbf{OE1.} Diseñar e implementar el módulo \textit{addon}
+      & \ref{cap:implementacion}. Módulo
+      & Un \textit{addon} de Odoo Community sobre la infraestructura del entorno institucional, de la que reutiliza la plataforma y el filtro de Extracción. Su panel de \textit{templates} hace del \textit{prompt} un registro que el experto define, previsualiza y reutiliza (Subsección~\ref{sec:impl-mat-composicion}).
+      & La correspondencia entre la arquitectura y el código, filtro por filtro (Tabla~\ref{tab:impl-correspondencia}); una superficie de contacto de cuatro declaraciones con el \textit{addon} institucional (Subsección~\ref{sec:impl-pre-delimitacion}); los cuatro invariantes y el crecimiento monótono del repositorio, sostenidos en puntos identificados del código y ejercitados por veintisiete pruebas automatizadas sin servicio externo (Sección~\ref{sec:impl-invariantes}). \\
+    \addlinespace
+    \textbf{OE2.} Modelar el ciclo de análisis como mapa de procesos
+      & \ref{cap:procesos}. Mapa de procesos
+      & El uso del módulo ordenado en siete procesos y veintitrés actividades, repartidas entre el experto del dominio, el implementador y el sistema.
+      & La correspondencia entre los filtros de la arquitectura y las actividades que los ejecutan y los configuran (Tabla~\ref{tab:proc-correspondencia}). \\
+    \addlinespace
+    \textbf{OE4.} Evaluar la factibilidad con un caso de aplicación
+      & \ref{cap:ejemplo}. Caso de aplicación
+      & Un estudio configurado y ejecutado de punta a punta sobre un corpus real de la instancia institucional, que recorre el ciclo una vez.
+      & El ciclo completo, de 606 noticias a 450 análisis con veredicto y un resultado (Tabla~\ref{tab:ej-corrida}); un resultado reconstruido hasta sus noticias (Subsección~\ref{sec:ej-res-procedencia}); y las limitaciones discutidas en términos de escalabilidad, fidelidad documental y costo computacional (Sección~\ref{sec:ej-discusion}). \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
 
-El módulo (OE1, Capítulo~\ref{cap:implementacion}) realiza esa arquitectura como \textit{addon} de Odoo Community sobre la infraestructura del entorno institucional, de la que reutiliza la plataforma y el filtro de Extracción y con la que tiene una superficie de contacto de cuatro declaraciones (Subsección~\ref{sec:impl-pre-delimitacion}). La correspondencia entre la arquitectura y el código se enunció filtro por filtro (Tabla~\ref{tab:impl-correspondencia}); los cuatro invariantes y el crecimiento monótono del repositorio se sostienen en puntos identificados del código (Sección~\ref{sec:impl-invariantes}); y veintisiete pruebas automatizadas los ejercitan sin servicio externo (Sección~\ref{sec:impl-pruebas}). El panel de \textit{templates} hace del \textit{prompt} un registro que el experto define, previsualiza y reutiliza (Subsección~\ref{sec:impl-mat-composicion}).
-
-El mapa de procesos (OE2, Capítulo~\ref{cap:procesos}) ordena el uso del módulo en siete procesos y veintitrés actividades repartidas entre el experto del dominio, el implementador y el sistema, y establece la correspondencia entre los filtros de la arquitectura y las actividades que los ejecutan y los configuran (Tabla~\ref{tab:proc-correspondencia}).
-
-El caso de aplicación (OE4, Capítulo~\ref{cap:ejemplo}) evalúa la factibilidad del framework: recorre ese ciclo una vez, con un estudio configurado y ejecutado de punta a punta sobre un corpus real de la instancia institucional, y discute las limitaciones en los tres términos que el objetivo nombra (Sección~\ref{sec:ej-discusion}). Con él se completó el registro maestro (Tabla~\ref{tab:registro-responsabilidades}), que sigue cada una de las seis responsabilidades transversales a través de las cuatro vistas. Las cinco brechas que la revisión sistematizada identificó se abordan con mecanismos que esas vistas recorren: los esquemas declarados por el \textit{template}, la sustituibilidad de la Extracción, el grafo de procedencia, el veredicto con confianza explícita y la compuerta blanda junto con la intervención del experto (Tabla~\ref{tab:trazabilidad-brechas-objetivos}).
+Con el caso de aplicación se completó el registro maestro (Tabla~\ref{tab:registro-responsabilidades}), que sigue cada una de las seis responsabilidades transversales a través de las cuatro vistas. Las cinco brechas que la revisión sistematizada identificó se abordan con mecanismos que esas vistas recorren: los esquemas declarados por el \textit{template}, la sustituibilidad de la Extracción, el grafo de procedencia, el veredicto con confianza explícita y la compuerta blanda junto con la intervención del experto (Tabla~\ref{tab:trazabilidad-brechas-objetivos}).
 
 \section{Contribuciones}
 \label{sec:conc-contribuciones}
